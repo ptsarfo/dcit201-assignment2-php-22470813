@@ -6,6 +6,7 @@ declare(strict_types = 1);
  * Question 1: Encapsulation - StudentRecord
  */
 class StudentRecord{
+    private array $scores = [];
     public function __construct(
         public readonly string $studentId,
         private string $name
@@ -13,5 +14,17 @@ class StudentRecord{
         if (!preg_match('/^\d{8}$/', $studentId)) {
             throw new InvalidArgumentException("Student ID must be exactly 8 digits");
         }
+        $this->setName($name);
+    }
+    public function setName(string $name): void {
+        $name = trim($name);
+        if ($name === ''){
+            throw new InvalidArgumentException("Name cannot be empty");
+        }
+        $this->name = $name;
+    }
+    public function getName(): string{
+        return $this->name;
     }
 }
+
