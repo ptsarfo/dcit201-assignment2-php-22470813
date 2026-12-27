@@ -39,5 +39,19 @@ class StudentRecord{
         $this->scores[$courseCode] = $score;
         return true;
     }
+    public function getScore(string $courseCode): ?float {
+        return $this->scores[$courseCode] ?? null;
+    }
+
+    public function getCourseCount(): int {
+        return count($this->scores);        
+    }
+
+    public function getAverage(): float {
+        if ($this->getCourseCount() === 0) {       
+            return 0.0;
+        }
+        return round(array_sum($this->scores) / $this->getCourseCount(), 2);   
+    }
 }
 
