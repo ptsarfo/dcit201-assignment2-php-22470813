@@ -1,0 +1,28 @@
+<?php
+declare(strict_types = 1);
+/*
+ * Name: Prince Theophilus Sarfo
+ * Student ID: 22470813
+ * Question 2: Inheritance - FoodItem
+ */
+
+require_once 'Product.php';
+
+class FoodItem extends Product {
+    public function __construct(
+        string $name,                 
+        float $price,
+        string $sku,
+        private string $expiryDate    
+    ) {
+        parent::__construct($name, $price, $sku);  
+    }
+    public function isExpired(string $today): bool {
+        return $today > $this->expiryDate;
+    }
+
+    public function getSummary(): string {
+        return parent::getSummary() . " | Expires: " . $this->expiryDate;
+    }
+  
+}
